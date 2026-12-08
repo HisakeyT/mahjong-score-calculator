@@ -1,13 +1,14 @@
 import { defineConfig } from "@playwright/test";
 
 const path = "/mahjong-score-calculator/";
+const deployedURL = process.env.PAGES_TEST_URL;
 const origin = "http://127.0.0.1:4173";
 
 export default defineConfig({
   testDir: "./e2e",
   reporter: [["list"], ["html", { open: "never" }]],
   use: {
-    baseURL: origin + path,
+    baseURL: deployedURL ? deployedURL.replace(/\/?$/, "/") : origin + path,
     isMobile: true,
     hasTouch: true,
     locale: "ja-JP",
@@ -18,7 +19,7 @@ export default defineConfig({
     { name: "mobile-360", use: { viewport: { width: 360, height: 800 } } },
     { name: "mobile-390", use: { viewport: { width: 390, height: 844 } } },
   ],
-  webServer: {
+  webServer: deployedURL ? undefined : {
     command: "npm run build && npm run preview -- --host 127.0.0.1 --port 4173 --strictPort",
     url: origin + path,
   },

@@ -42,3 +42,11 @@ E2Eを実行すると画像が更新されます。画面を変更したとき�
 ## 手牌から計算
 
 萬・筒・索・字牌をタップして入力し、最後に和了牌を選びます。チーは先頭牌からプレビューして登録、ポンや暗槓はまとめて登録できます。加槓はポンを更新し、「1操作戻す」で元に戻せます。入力画面の実例は [360px](docs/screenshots/mobile-360/hand.png)・[390px](docs/screenshots/mobile-390/hand.png) を参照してください。
+
+## 結果画面と公開
+
+和了すると、本場を含む支払額・供託・役の説明が表示されます。符の内訳はタップで展開し、「手牌を訂正」から再計算できます。[360pxの結果例](docs/screenshots/mobile-360/result.png)・[390pxの結果例](docs/screenshots/mobile-390/result.png)
+
+GitHub の Settings → Pages → Build and deployment で Source を GitHub Actions に設定します。個人所有の非公開リポジトリは GitHub Pro などの対応プランが必要です。[公式の利用条件](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages)
+
+main にマージすると「Publish GitHub Pages」が単体テストと両モバイル幅のE2Eを通った dist を配信します。配信後はデプロイジョブが返した実URLを直接開き、再読み込み・牌表示・ツモの支払額を確認します。公開先と結果はActionsの同ワークフローから確認できます。
