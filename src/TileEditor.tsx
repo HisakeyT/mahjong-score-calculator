@@ -1,4 +1,5 @@
 import { useReducer, useState } from "react";
+import { ScoreResult } from "./ScoreResult";
 import { ConditionsEditor } from "./ConditionsEditor";
 import { defaultConditions, isClosed, calculate, meldTiles, type Tiles, type Win } from "./score";
 import { example, initialHistory, insert, modes, required, rows, tileName, toggleRed, type History, type Mode } from "./tiles";
@@ -22,7 +23,12 @@ export function TileEditor({ onExit }: { onExit: () => void }) {
     if (!isClosed(next.melds) && conditions.riichi) setConditions({ ...conditions, riichi: 0, ippatsu: false, ura: [] });
     dispatch(next); setChi(null); setMode("手牌"); setMessage(""); setWin(null);
   }
+  function restart() {
+    dispatch("reset"); setChi(null); setWin(null); setMessage(""); setMode("手牌");
+    setConditions({ ...defaultConditions, round: conditions.round, seat: conditions.seat, honba: conditions.honba, sticks: conditions.sticks });
+  }
   const result = win && calculate(hand, win, conditions);
+  if (win && result && result.ok) return <ScoreResult score={result} win={win} c={conditions} edit={() => setWin(null)} restart={restart}/>;
   return <main className="tile-editor">
     <button onClick={onExit}>‹ モード選択</button><h1>手牌から計算</h1>
     <ConditionsEditor value={conditions} closed={isClosed(hand.melds)} change={c => { setConditions(c); setWin(null); }}/>
@@ -51,10 +57,7 @@ export function TileEditor({ onExit }: { onExit: () => void }) {
     {message && <p role="alert">{message}</p>}
     <div className="choices">{(["ロン","ツモ"] as const).map(w => <button className="primary" key={w}
       disabled={required(hand) !== 0} onClick={() => setWin(w)}>{w}（{w === "ロン" ? "相手の捨て牌" : "自分で引いた"}）</button>)}</div>
-    {result && (result.ok ? <p role="status">{result.basePoints.toLocaleString("ja-JP")}点</p> : <p role="alert">{result.message}</p>)}
-    <button onClick={() => {
-      dispatch("reset"); setChi(null); setWin(null); setMessage(""); setMode("手牌");
-      setConditions({ ...defaultConditions, round: conditions.round, seat: conditions.seat, honba: conditions.honba, sticks: conditions.sticks });
-    }}>新しい手牌</button>
+    {result && !result.ok && <p role="alert">{result.message}</p>}
+    <button onClick={restart}>新しい手牌</button>
   </main>;
 }

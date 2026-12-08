@@ -11,6 +11,7 @@ test("局条件を変更して白ポンを親で計算し、次の手牌に局�
   await page.getByRole("button",{name:"ロン（相手の捨て牌）"}).click();
   await expect(page.getByRole("status")).toContainText("1,500点");
   await page.getByRole("button",{name:"新しい手牌"}).click();
+  await page.getByText(/^局条件/).click();
   await expect(page.getByLabel("自風",{exact:true})).toHaveValue("0");
   await expect(page.getByRole("button",{name:"ドラ表示牌 一筒を削除"})).toHaveCount(0);
 });
