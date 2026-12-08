@@ -1,9 +1,11 @@
 import { useReducer, useState } from "react";
-import { calculate, emptyTiles, meldTiles, type Tiles, type Win } from "./score";
+import { ConditionsEditor } from "./ConditionsEditor";
+import { defaultConditions, isClosed, calculate, meldTiles, type Tiles, type Win } from "./score";
 import { example, initialHistory, insert, modes, required, rows, tileName, toggleRed, type History, type Mode } from "./tiles";
 import "./tiles.css";
 
-function historyReducer(history: History, action: Tiles | "undo") {
+function historyReducer(history: History, action: Tiles | "undo" | "reset") {
+  if (action === "reset") return initialHistory;
   if (action === "undo") return history.length > 1 ? history.slice(0,-1) : history;
   return [...history, action];
 }
@@ -14,13 +16,16 @@ export function TileEditor({ onExit }: { onExit: () => void }) {
   const [chi, setChi] = useState<Tiles | null>(null);
   const [message, setMessage] = useState("");
   const [win, setWin] = useState<Win | null>(null);
+  const [conditions, setConditions] = useState(defaultConditions);
   function apply(next: Tiles | string) {
     if (typeof next === "string") { setMessage(next); return; }
+    if (!isClosed(next.melds) && conditions.riichi) setConditions({ ...conditions, riichi: 0, ippatsu: false, ura: [] });
     dispatch(next); setChi(null); setMode("手牌"); setMessage(""); setWin(null);
   }
-  const result = win && calculate(hand, win);
+  const result = win && calculate(hand, win, conditions);
   return <main className="tile-editor">
     <button onClick={onExit}>‹ モード選択</button><h1>手牌から計算</h1>
+    <ConditionsEditor value={conditions} closed={isClosed(hand.melds)} change={c => { setConditions(c); setWin(null); }}/>
     <section><h2>手牌 <small>あと{required(hand)}枚</small></h2>
       <p>あがった牌を最後に入力。選び直すときは手牌をタップ。</p>
       <div className="rack">{hand.tiles.map((t,i) => <button key={i} className="tile" aria-pressed={hand.winner === i}
@@ -47,6 +52,9 @@ export function TileEditor({ onExit }: { onExit: () => void }) {
     <div className="choices">{(["ロン","ツモ"] as const).map(w => <button className="primary" key={w}
       disabled={required(hand) !== 0} onClick={() => setWin(w)}>{w}（{w === "ロン" ? "相手の捨て牌" : "自分で引いた"}）</button>)}</div>
     {result && (result.ok ? <p role="status">{result.basePoints.toLocaleString("ja-JP")}点</p> : <p role="alert">{result.message}</p>)}
-    <button onClick={() => apply(emptyTiles)}>新しい手牌</button>
+    <button onClick={() => {
+      dispatch("reset"); setChi(null); setWin(null); setMessage(""); setMode("手牌");
+      setConditions({ ...defaultConditions, round: conditions.round, seat: conditions.seat, honba: conditions.honba, sticks: conditions.sticks });
+    }}>新しい手牌</button>
   </main>;
 }
