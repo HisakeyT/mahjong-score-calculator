@@ -14,3 +14,17 @@ main {
 h1 {
   font-size: 1.5rem;
 }
+button, select { font: inherit; color: inherit; }
+button, select, section { border: 1px solid #bccdc4; border-radius: .65rem; background: white; }
+button, select { min-height: 44px; padding: .55rem .85rem; cursor: pointer; }
+button:focus-visible, summary:focus-visible { outline: 3px solid #25785c; }
+button.primary { background: #18593e; color: white; margin-top: .6rem; }
+.choices { display: flex; flex-wrap: wrap; gap: .45rem; margin: .65rem 0; }
+.summary { display: flex; align-items: center; flex-wrap: wrap; gap: .4rem; width: 100%; text-align: left; margin-bottom: .3rem; }
+.summary span { margin-left: auto; color: #456555; font-size: .8rem; }
+section { padding: 1rem; margin-top: .65rem; }
+section h2, section h3 { margin-top: 0; }
+details { margin-block: .6rem; line-height: 1.6; }
+summary { cursor: pointer; }
+dl div { display: flex; justify-content: space-between; padding-block: .3rem; }
+label { display: inline-flex; gap: .3rem; align-items: center; margin-right: .6rem; }

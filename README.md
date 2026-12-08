@@ -1,6 +1,6 @@
 # 麻雀の点数計算
 
-四人打ちリーチ麻雀の手牌から役・符・支払い額を求める、スマートフォン向けのReactアプリ。現在は初期画面と開発基盤を実装しています。[初版仕様](docs/spec.md)
+四人打ちリーチ麻雀の手牌から役・符・支払い額を求める、スマートフォン向けのReactアプリ。中級者向けの符計算ガイドを利用できます。[初版仕様](docs/spec.md)
 
 ## 開発
 
@@ -34,3 +34,7 @@ npm run e2e:report
 ```
 
 E2Eを実行すると画像が更新されます。画面を変更したときは対応するPNGの差分を確認してください。テストは `e2e/` 配下に置きます。PRのActionsでは `mobile-e2e` をダウンロードし、展開した `playwright-report/index.html` から各端末幅の画像と、失敗時のトレースを確認できます。
+
+## 符だけ確認
+
+手牌14枚を入力せず、和了方法・副露と暗槓・暗刻・雀頭・待ち形の順に選ぶと、加符の内訳を確認できます。幺九牌のポンを含むロンの実画面は [360px幅](docs/screenshots/mobile-360/fu-guide.png) と [390px幅](docs/screenshots/mobile-390/fu-guide.png) を参照してください。実装とレビューの順番は [進行表 #10](https://github.com/HisakeyT/mahjong-score-calculator/issues/10) にまとめています。
