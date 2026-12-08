@@ -1,3 +1,4 @@
+import { TileEditor } from "./TileEditor";
 import { useState } from "react";
 import { initialHand, scoreFu, type GroupKind, type Hand, type TileClass, type Wind } from "./fu";
 
@@ -13,6 +14,7 @@ const help = [
 ];
 
 export function App() {
+  const [editing, setEditing] = useState(false);
   const [step, setStep] = useState(-1);
   const [hand, setHand] = useState<Hand>(initialHand);
   const [pending, setPending] = useState<GroupKind | null>(null);
@@ -40,9 +42,10 @@ export function App() {
   }
   const summaries = [hand.win, groupList(1), groupList(2), hand.pair, hand.wait];
   const result = step === 5 ? scoreFu(hand) : null;
+  if (editing) return <TileEditor onExit={() => setEditing(false)} />;
   return <main>
     <h1>麻雀の点数計算</h1>
-    {step < 0 ? <button className="primary" onClick={restart}>符だけ確認</button> : <>
+    {step < 0 ? <div className="choices"><button className="primary" onClick={() => setEditing(true)}>手牌から計算</button><button onClick={restart}>符だけ確認</button></div> : <>
       <h2>符だけ確認</h2>
       {questions.map((question, index) => {
         if (index > step || (hand.win === "七対子" && index > 0)) return null;

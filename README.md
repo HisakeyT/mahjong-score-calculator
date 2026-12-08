@@ -38,3 +38,7 @@ E2Eを実行すると画像が更新されます。画面を変更したとき�
 ## 符だけ確認
 
 手牌14枚を入力せず、和了方法・副露と暗槓・暗刻・雀頭・待ち形の順に選ぶと、加符の内訳を確認できます。幺九牌のポンを含むロンの実画面は [360px幅](docs/screenshots/mobile-360/fu-guide.png) と [390px幅](docs/screenshots/mobile-390/fu-guide.png) を参照してください。実装とレビューの順番は [進行表 #10](https://github.com/HisakeyT/mahjong-score-calculator/issues/10) にまとめています。
+
+## 手牌から計算
+
+萬・筒・索・字牌をタップして入力し、最後に和了牌を選びます。チーは先頭牌からプレビューして登録、ポンや暗槓はまとめて登録できます。加槓はポンを更新し、「1操作戻す」で元に戻せます。入力画面の実例は [360px](docs/screenshots/mobile-360/hand.png)・[390px](docs/screenshots/mobile-390/hand.png) を参照してください。
