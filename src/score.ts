@@ -27,7 +27,7 @@ export function validStock(tiles: string[]) {
     }
     const key = tile.replace("0", "5");
     const count = (counts.get(key) ?? 0) + 1;
-    if (count > 4 || (tile.endsWith("5") && tiles.filter(t => t === tile).length > 3)) return false;
+    if (count > 4 || (tile[0] !== "z" && tile.endsWith("5") && tiles.filter(t => t === tile).length > 3)) return false;
     counts.set(key, count);
   }
   return true;
