@@ -2,7 +2,19 @@
 
 四人打ちリーチ麻雀の手牌から役・符・支払い額を求める、スマートフォン向けのReactアプリ。中級者向けの符計算ガイドを利用できます。[初版仕様](docs/spec.md)
 
-## 開発
+## Dockerで開発
+
+Docker Composeが使える環境で、リポジトリのルートから起動します。
+
+```sh
+docker compose up --build
+```
+
+[ローカルのアプリ](http://localhost:5173/mahjong-score-calculator/) を開きます。ソースを保存するとViteが画面を更新します。依存パッケージやパッチを変更した場合は同じコマンドで再ビルドしてください。
+
+別ターミナルでの単体テストは `docker compose exec web npm test`、本番ビルドは `docker compose exec web npm run build`、停止は `docker compose down` です。
+
+## Node.jsで開発
 
 Node.js 24系とnpmを使用します。リポジトリのルートで実行してください。
 
