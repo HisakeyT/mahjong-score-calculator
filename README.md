@@ -66,3 +66,7 @@ main にマージすると「Publish GitHub Pages」が単体テストと両モ�
 ## 符計算早見表
 
 「符計算早見表」を開くと、面子・雀頭・待ち・固定符を一覧できます。「計算に戻る」で入力を引き継ぎます。公開後は `/mahjong-score-calculator/#fu-reference` に直接アクセスできます。[360pxの早見表](docs/screenshots/mobile-360/fu-reference.png)・[390pxの早見表](docs/screenshots/mobile-390/fu-reference.png)
+
+## モバイル早見表
+
+計算画面から「符計算早見表」「得点早見表」を開けます。得点早見表は子の30符ロンから始まり、親子・ロン／ツモ・符数を切り替えられます。
