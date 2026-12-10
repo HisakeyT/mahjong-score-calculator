@@ -1,0 +1,29 @@
+name: Docker development environment
+on:
+  pull_request:
+    paths:
+      - 'Dockerfile'
+      - 'compose.yaml'
+      - '.dockerignore'
+      - '.github/workflows/docker.yml'
+      - 'package*.json'
+      - 'patches/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose up --build -d
+      - name: Verify development server
+        run: |
+          curl --fail --retry 20 --retry-connrefused --retry-delay 1 http://localhost:5173/mahjong-score-calculator/ -o /dev/null
+          curl --fail http://localhost:5173/mahjong-score-calculator/src/main.tsx -o /dev/null
+      - run: docker compose exec -T web npm test
+      - run: docker compose exec -T web npm run build
+      - if: failure()
+        run: docker compose logs
+      - if: always()
+        run: docker compose down
