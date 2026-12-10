@@ -18,6 +18,14 @@ export const initialHand: Hand = {
   wait: "両面", winningClass: "中張牌",
 };
 
+const middleTileFu: Record<GroupKind, number> = {
+  チー: 0, ポン: 2, 暗刻: 4, 大明槓: 8, 加槓: 8, 暗槓: 16,
+};
+
+export function meldFu(kind: GroupKind, tiles: TileClass) {
+  return middleTileFu[kind] * (tiles === "幺九牌" ? 2 : 1);
+}
+
 export function scoreFu(hand: Hand) {
   const lines: { label: string; fu: number }[] = [];
   function add(label: string, fu: number) { lines.push({ label, fu }); }
@@ -32,8 +40,7 @@ export function scoreFu(hand: Hand) {
   add("副底", 20);
   for (const { kind, tiles } of hand.groups) {
     if (kind === "チー") continue;
-    const base = { ポン: 2, 暗刻: 4, 大明槓: 8, 加槓: 8, 暗槓: 16 }[kind];
-    add(tiles + "の" + kind, base * (tiles === "幺九牌" ? 2 : 1));
+    add(tiles + "の" + kind, meldFu(kind, tiles));
   }
   const pairFu = hand.pair === "三元牌" ? 2 :
     2 * (Number(hand.pair === hand.round) + Number(hand.pair === hand.seat));

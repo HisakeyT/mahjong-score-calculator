@@ -50,3 +50,7 @@ E2Eを実行すると画像が更新されます。画面を変更したとき�
 GitHub の Settings → Pages → Build and deployment で Source を GitHub Actions に設定します。個人所有の非公開リポジトリは GitHub Pro などの対応プランが必要です。[公式の利用条件](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages)
 
 main にマージすると「Publish GitHub Pages」が単体テストと両モバイル幅のE2Eを通った dist を配信します。配信後はデプロイジョブが返した実URLを直接開き、再読み込み・牌表示・ツモの支払額を確認します。公開先と結果はActionsの同ワークフローから確認できます。
+
+## 符計算早見表
+
+「符計算早見表」を開くと、面子・雀頭・待ち・固定符を一覧できます。「計算に戻る」で入力を引き継ぎます。公開後は `/mahjong-score-calculator/#fu-reference` に直接アクセスできます。[360pxの早見表](docs/screenshots/mobile-360/fu-reference.png)・[390pxの早見表](docs/screenshots/mobile-390/fu-reference.png)

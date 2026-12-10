@@ -1,0 +1,21 @@
+.reference-nav { max-width: 30rem; margin: 0 auto; padding: 0 1.25rem; display: flex; justify-content: flex-end; }
+.reference-nav a, .sheet-return { color: #245f49; display: inline-flex; min-height: 44px; align-items: center; text-underline-offset: .2em; }
+.reference-nav + main { padding-top: 0; }
+.fu-sheet { padding-top: 0; font-variant-numeric: tabular-nums; }
+.fu-sheet h1 { margin: .2rem 0 .65rem; }
+.fu-sheet .rounding { font-size: .92rem; margin: 0 0 1rem; }
+.fu-sheet table { width: 100%; table-layout: fixed; border-collapse: collapse; background: white; }
+.fu-sheet caption, .fu-sheet h2 { text-align: left; font-weight: 700; font-size: 1rem; }
+.fu-sheet caption { margin-bottom: .35rem; }
+.fu-sheet thead { background: #184d3b; color: white; }
+.fu-sheet th, .fu-sheet td { padding: .33rem; text-align: center; }
+.fu-sheet th:first-child { text-align: left; padding-left: .7rem; }
+.fu-sheet th small { display: block; font-weight: 400; font-size: .75rem; }
+.fu-sheet tbody tr { border-bottom: 1px solid #c8d7cd; }
+.fu-sheet tbody tr:nth-child(even) { background: #edf3ed; }
+.fu-sheet .wait-note { font-size: .82rem; line-height: 1.5; margin: .45rem 0 .8rem; }
+.fu-sheet .fu-entries { padding: .5rem 0; margin: 0; border: 0; border-radius: 0; border-top: 1px solid #c8d7cd; background: none; display: grid; grid-template-columns: 5.25rem 1fr; gap: .4rem; }
+.fu-entries h2, .fu-entries dl, .fu-entries dd { margin: 0; }
+.fu-entries dl div { gap: .35rem; padding: .1rem 0; }
+.fu-entries dd { white-space: nowrap; font-weight: 600; }
+.fu-sheet h1:focus { outline: none; }
