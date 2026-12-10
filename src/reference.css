@@ -19,3 +19,14 @@
 .fu-entries dl div { gap: .35rem; padding: .1rem 0; }
 .fu-entries dd { white-space: nowrap; font-weight: 600; }
 .fu-sheet h1:focus { outline: none; }
+.reference-nav, .sheet-links { gap: 1rem; }
+.sheet-links { display: flex; justify-content: space-between; align-items: center; }
+.sheet-links a { color: #245f49; display: inline-flex; align-items: center; min-height: 44px; }
+.recall { background: #e3efe7; border-left: 4px solid #28724e; padding: .7rem .8rem; margin: .5rem 0 1rem; }
+.recall p { margin: .2rem 0; line-height: 1.55; }
+.points-sheet .recall > strong { font-size: clamp(.98rem,4.6vw,1.26rem); }
+.score-controls, .score-controls div { display: flex; flex-wrap: wrap; gap: .2rem; }
+.score-controls { justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+.score-controls button { padding-inline: .55rem; }
+.score-controls [aria-pressed=true] { background: #184d3b; color: white; }
+.pattern { padding-block: .65rem; border-block: 1px solid #b9cfc1; line-height: 1.6; }

@@ -15,9 +15,13 @@ function Entries({ title, items }: { title: string; items: [string,string][] }) 
 
 export function FuReference({ heading }: { heading: RefObject<HTMLHeadingElement | null> }) {
   return <main className="fu-sheet">
-    <a className="sheet-return" href="#calculator">‹ 計算に戻る</a>
+    <div className="sheet-links"><a className="sheet-return" href="#calculator">‹ 計算に戻る</a><a href="#score-reference">得点早見表</a></div>
     <h1 ref={heading} tabIndex={-1}>符計算早見表</h1>
     <p className="rounding"><strong>基本20符</strong> ＋ 加符 → 10符単位に切り上げ</p>
+    <div className="recall"><b>中張牌の明刻は2符</b>
+      <p>一・九・字牌なら <strong>×2</strong>　暗刻なら <strong>×2</strong></p>
+      <p>同じ牌種・明暗で、刻子から槓子になると <strong>×4</strong></p>
+    </div>
     <table><caption>面子の符</caption><thead><tr>
       <th scope="col">面子</th>
       <th scope="col">中張牌<small>数牌の二〜八</small></th>
