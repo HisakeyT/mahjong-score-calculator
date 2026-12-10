@@ -14,3 +14,10 @@
 .conditions fieldset { border: 0; padding: .4rem 0; margin: 0; }
 .conditions label { margin-block: .35rem; }
 .conditions input[type=number] { width: 4rem; padding: .5rem; font: inherit; }
+.result .payout { background: #184d3b; color: white; padding: 1rem 1.2rem; border-radius: .75rem; }
+.result .payout h2 { font-size: 2rem; margin: .2rem 0; }
+.result .payout p { margin: .3rem 0; }
+.result .payout ul { margin: .4rem 0; padding-left: 1.2rem; }
+.yaku { display: grid; grid-template-columns: 1fr auto; padding-block: .5rem; border-top: 1px solid #dae2dc; }
+.yaku p { grid-column: 1/-1; margin: .3rem 0; }
+.fu-details { padding: .75rem 1rem; border: 1px solid #bdcec4; border-radius: .65rem; background: white; }

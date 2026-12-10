@@ -46,7 +46,7 @@ export function App() {
   return <main>
     <h1>麻雀の点数計算</h1>
     {step < 0 ? <div className="choices"><button className="primary" onClick={() => setEditing(true)}>手牌から計算</button><button onClick={restart}>符だけ確認</button></div> : <>
-      <h2>符だけ確認</h2>
+      <button onClick={() => move(-1)}>‹ モード選択</button><h2>符だけ確認</h2>
       {questions.map((question, index) => {
         if (index > step || (hand.win === "七対子" && index > 0)) return null;
         if (index < step) return <button className="summary" key={question} onClick={() => move(index)}>
