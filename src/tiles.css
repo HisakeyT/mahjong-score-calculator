@@ -10,3 +10,7 @@
 .tile-editor .suit-p { color: #25487a; }
 .tile-editor .suit-s { color: #106142; }
 .tile-editor button:disabled { opacity: .55; }
+.conditions { padding: .6rem; border-block: 1px solid #bdcec4; }
+.conditions fieldset { border: 0; padding: .4rem 0; margin: 0; }
+.conditions label { margin-block: .35rem; }
+.conditions input[type=number] { width: 4rem; padding: .5rem; font: inherit; }

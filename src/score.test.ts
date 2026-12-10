@@ -17,3 +17,14 @@ it("ドラだけでは役なし", () => {
   const list = tiles("p12355s678m789");
   expect(calculate({tiles: list, melds:["m2-34"], winner:10}, "ロン", {...defaultConditions, dora:["p4"]})).toMatchObject({ok:false,message:expect.stringContaining("役がありません")});
 });
+
+it("親ツモと子ツモで支払いを分け、本場と供託を区別する", () => {
+  const hand = tiles("m123456p23499s678");
+  const h = { tiles: hand, melds: [], winner: hand.length - 1 };
+  expect(calculate(h, "ツモ", {...defaultConditions,honba:1,sticks:2})).toMatchObject({
+    payments:[800,0,500,500], deposits:2000, basePoints:1500,
+  });
+  expect(calculate(h, "ツモ", {...defaultConditions,seat:0})).toMatchObject({
+    payments:[0,700,700,700],
+  });
+});
