@@ -1,0 +1,12 @@
+diff --git a/node_modules/@kobalab/majiang-core/lib/hule.js b/node_modules/@kobalab/majiang-core/lib/hule.js
+index 682ec7f..d569118 100644
+--- a/node_modules/@kobalab/majiang-core/lib/hule.js
++++ b/node_modules/@kobalab/majiang-core/lib/hule.js
+@@ -699,6 +699,7 @@ function hule(shoupai, rongpai, param) {
+                              param.rule);
+         let hupai = get_hupai(mianzi, hudi, pre_hupai, post_hupai, param.rule);
+         let rv    = get_defen(hudi.fu, hupai, rongpai, param);
++        rv.mianzi = mianzi;
+ 
+         if (! max || rv.defen > max.defen
+             || rv.defen == max.defen
