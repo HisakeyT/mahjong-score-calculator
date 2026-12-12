@@ -71,10 +71,9 @@ export function TileEditor({ onExit }: { onExit: () => void }) {
       <button disabled={history.length < 2} onClick={() => {dispatch("undo"); setChi(null); setMessage(""); setMode("手牌"); setWin(null);}}>1操作戻す</button>
       {hand.tiles.length + hand.melds.length === 0 && <div className="sample-hands">
         <h3>サンプルで試す</h3>
-        {samples.map(sample => <div key={sample.label}>
-          <button onClick={() => apply(sample.hand)}>{sample.label}</button>
-          <p>{sample.description}</p>
-        </div>)}
+        <div className="sample-buttons">{samples.map(sample =>
+          <button key={sample.label} onClick={() => apply(sample.hand)}>{sample.label}</button>
+        )}</div>
       </div>}
     </section>
     <div aria-label="入力方法" className="choices">{modes.map(m => <button key={m} aria-pressed={mode === m} onClick={() => {setMode(m); setChi(null); setMessage("");}}>{m}</button>)}</div>
