@@ -1,12 +1,13 @@
 import { useEffect, useRef } from "react";
 import { calculate, winds, type Conditions, type Win } from "./score";
 import { explainYaku } from "./yaku";
+import { MahjongTile } from "./MahjongTile";
 
 type Score = Extract<ReturnType<typeof calculate>, {ok:true}>;
 const points = (n:number) => n.toLocaleString("ja-JP") + "点";
 
-export function ScoreResult({ score, win, c, edit, restart }: {
-  score: Score; win: Win; c: Conditions; edit: () => void; restart: () => void;
+export function ScoreResult({ score, win, winningTile, c, edit, restart }: {
+  score: Score; win: Win; winningTile: string; c: Conditions; edit: () => void; restart: () => void;
 }) {
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => { heading.current?.focus(); }, []);
@@ -22,6 +23,7 @@ export function ScoreResult({ score, win, c, edit, restart }: {
       </li>)}</ul> : <p>責任払いの可能性があります。上は和了点です。誰が鳴かせたかを確認して支払いを決めてください。</p>}
       {deposits > 0 && <p>供託棒から別に受け取り　{points(deposits)}</p>}
     </div>
+    <p className="winning-tile">和了牌 <MahjongTile tile={winningTile} size="small"/></p>
     <section><h2>成立した役 <small>{score.yakuman ? (score.yakuman === 1 ? "役満" : score.yakuman + "倍役満") : score.han + "翻"}</small></h2>
       {score.yaku.map(y => <div className="yaku" key={y.name}>
         <strong>{y.name.replace(/^翻牌 /,"役牌・")}</strong>

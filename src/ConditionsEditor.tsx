@@ -1,12 +1,16 @@
 import { winds, type Conditions } from "./score";
 import { rows, tileName } from "./tiles";
+import { MahjongTile } from "./MahjongTile";
 
 function Indicators({ label, tiles, change }: {
   label: string; tiles: string[]; change: (tiles: string[]) => void;
 }) {
   return <fieldset><legend>{label}</legend>
-    {tiles.map((tile, i) => <button key={i} aria-label={label + " " + tileName(tile) + "を削除"}
-      onClick={() => change(tiles.filter((_, n) => n !== i))}>{tileName(tile)} ×</button>)}
+    {tiles.length > 0 && <div className="rack">{tiles.map((tile, i) => <button key={i} className="tile-button"
+      aria-label={label + " " + tileName(tile) + "を削除"}
+      onClick={() => change(tiles.filter((_, n) => n !== i))}>
+      <MahjongTile tile={tile} size="small" decorative/><span aria-hidden="true">×</span>
+    </button>)}</div>}
     {tiles.length < 5 && <select aria-label={label + "を追加"} value="" onChange={e => change([...tiles, e.target.value])}>
       <option value="" disabled>表示牌を追加</option>
       {[...rows.flat(), "m0", "p0", "s0"].map(t => <option key={t} value={t}>{tileName(t)}</option>)}

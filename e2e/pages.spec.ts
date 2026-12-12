@@ -9,7 +9,7 @@ test("公開パスを直接開き、再読み込みして牌・採点を確認�
   expect((await page.reload())?.ok()).toBe(true);
   const tap = (name:string) => page.getByRole("button",{name,exact:true}).click();
   await tap("手牌から計算");
-  await expect(page.getByRole("button",{name:"赤五筒",exact:true})).toBeVisible();
+  await expect(page.getByRole("button",{name:"赤五筒",exact:true}).locator('svg [data-mark="red-five"]')).toBeVisible();
   await tap("白ポンの例");
   await tap("ツモ（自分で引いた）");
   await expect(page.getByText("東家（親）から 500点")).toBeVisible();

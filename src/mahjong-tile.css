@@ -1,0 +1,13 @@
+.mahjong-tile {
+  display: inline-block;
+  width: var(--tile-width);
+  height: auto;
+  max-width: 100%;
+  vertical-align: middle;
+}
+.mahjong-tile--regular { --tile-width: 2.5rem; }
+.mahjong-tile--small { --tile-width: 1.5rem; }
+.mahjong-tile--fluid { --tile-width: 100%; }
+.mahjong-tile[data-sideways] { width: calc(var(--tile-width) * 4 / 3); }
+.mahjong-tile-letter { font-family: "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif CJK JP", serif; font-weight: 700; }
+.mahjong-tile[data-disabled] > g { opacity: .5; }
