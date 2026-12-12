@@ -1,5 +1,6 @@
 import type { RefObject } from "react";
 import { meldFu, type GroupKind } from "./fu";
+import { MahjongTile } from "./MahjongTile";
 
 const melds: { name: string; kind: GroupKind }[] = [
   { name: "順子", kind: "チー" }, { name: "明刻", kind: "ポン" },
@@ -24,8 +25,12 @@ export function FuReference({ heading }: { heading: RefObject<HTMLHeadingElement
     </div>
     <table><caption>面子の符</caption><thead><tr>
       <th scope="col">面子</th>
-      <th scope="col">中張牌<small>数牌の二〜八</small></th>
-      <th scope="col">幺九牌<small>一・九・字牌</small></th>
+      <th scope="col">中張牌<small>数牌の二〜八</small>
+        <span className="fu-tile-examples"><MahjongTile tile="p2" size="small"/> <MahjongTile tile="s8" size="small"/></span>
+      </th>
+      <th scope="col">幺九牌<small>一・九・字牌</small>
+        <span className="fu-tile-examples"><MahjongTile tile="m1" size="small"/> <MahjongTile tile="p9" size="small"/> <MahjongTile tile="z1" size="small"/></span>
+      </th>
     </tr></thead><tbody>
       {melds.map(({name, kind}) => <tr key={name}><th scope="row">{name}</th>
         <td>{meldFu(kind,"中張牌")}符</td><td>{meldFu(kind,"幺九牌")}符</td></tr>)}

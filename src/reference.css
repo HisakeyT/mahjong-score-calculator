@@ -11,6 +11,7 @@
 .fu-sheet th, .fu-sheet td { padding: .33rem; text-align: center; }
 .fu-sheet th:first-child { text-align: left; padding-left: .7rem; }
 .fu-sheet th small { display: block; font-weight: 400; font-size: .75rem; }
+.fu-tile-examples { display: flex; justify-content: center; gap: .15rem; margin-top: .25rem; }
 .fu-sheet tbody tr { border-bottom: 1px solid #c8d7cd; }
 .fu-sheet tbody tr:nth-child(even) { background: #edf3ed; }
 .fu-sheet .wait-note { font-size: .82rem; line-height: 1.5; margin: .45rem 0 .8rem; }
