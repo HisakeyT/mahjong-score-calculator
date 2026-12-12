@@ -31,3 +31,54 @@
 .score-controls button { padding-inline: .55rem; }
 .score-controls [aria-pressed=true] { background: #184d3b; color: white; }
 .pattern { padding-block: .65rem; border-block: 1px solid #b9cfc1; line-height: 1.6; }
+
+.reference-nav, .sheet-links { flex-wrap: wrap; column-gap: 1rem; row-gap: 0; }
+.sheet-links { column-gap: .75rem; font-size: .9rem; }
+
+.yaku-sheet { max-width: 53rem; }
+.yaku-sheet .sheet-links { justify-content: flex-start; }
+.yaku-sheet .sheet-return { margin-right: auto; }
+.yaku-controls {
+  background: #e3efe7;
+  border-radius: .65rem;
+  padding: .65rem;
+}
+.yaku-controls .score-controls {
+  justify-content: flex-start;
+  gap: .35rem;
+  margin-bottom: .55rem;
+}
+.yaku-controls .score-controls button { padding-block: .4rem; }
+.yaku-category-control { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .3rem; }
+.yaku-category-control label { margin: 0; }
+.yaku-category-control select { padding-inline: .5rem; }
+.yaku-category-control [role=status] { font-size: .85rem; }
+
+.yaku-group { padding: 0; margin: 1.25rem 0 0; border: 0; background: none; }
+.yaku-group > h2 { color: white; background: #184d3b; padding: .4rem .75rem; border-radius: .4rem; margin: 0 0 .45rem; }
+.yaku-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .45rem; list-style: none; margin: 0; padding: 0; }
+.yaku-list > li { background: white; border: 1px solid #c8d7cd; border-radius: .55rem; padding: .65rem .75rem; }
+.yaku-card-heading { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .25rem .5rem; }
+.yaku-card-heading h3 { font-size: 1.13rem; margin: 0; }
+.yaku-card-heading rt { font-weight: 400; }
+.yaku-card-heading > span { color: #456555; font-size: .78rem; }
+.yaku-values, .yaku-values dl { display: flex; align-items: center; flex-wrap: wrap; gap: .2rem .5rem; }
+.yaku-values { margin: .35rem 0; font-size: .85rem; }
+.yaku-values dl { margin: 0; }
+.yaku-values dl div, .yaku-values > span { align-items: baseline; gap: .25rem; padding: .13rem .38rem; border-radius: .3rem; background: #edf3ed; }
+.yaku-values dt { color: #456555; }
+.yaku-values dd { margin: 0; font-weight: 700; }
+.yaku-values .yaku-rule { background: #f6efdc; color: #624919; }
+.yaku-list p { margin: 0; font-size: .9rem; line-height: 1.5; }
+.yaku-example { margin: .5rem 0 0; padding-top: .42rem; border-top: 1px solid #dae4dc; }
+.yaku-example figcaption { color: #456555; font-size: .78rem; }
+.yaku-example figcaption span { margin-inline-start: .4rem; }
+.yaku-example-tiles { display: flex; flex-wrap: wrap; gap: .15rem .35rem; margin-top: .24rem; }
+.yaku-example-tiles > span { display: flex; gap: .04rem; }
+.yaku-example-tiles .mahjong-tile { --tile-width: 1.25rem; }
+.yaku-notes { margin: 1rem 0 0; font-size: .9rem; }
+.yaku-notes p { margin: .4rem 0; }
+
+@media (max-width: 42rem) {
+  .yaku-list { grid-template-columns: minmax(0, 1fr); }
+}

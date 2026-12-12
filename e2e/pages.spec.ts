@@ -18,3 +18,12 @@ test("公開パスを直接開き、再読み込みして牌・採点を確認�
   expect(await page.locator("html").evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
   expect(errors).toEqual([]);
 });
+
+test("公開パスから役一覧表を直接開いて牌の図を表示できる", async ({ page }) => {
+  expect((await page.goto("./#yaku-reference"))?.ok()).toBe(true);
+  expect((await page.reload())?.ok()).toBe(true);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("役一覧表");
+  await page.getByRole("button", { name: "2翻", exact: true }).click();
+  const sanshoku = page.getByRole("listitem").filter({ has: page.getByRole("heading", { name: /^三色同順/ }) });
+  await expect(sanshoku.getByRole("img", { name: "二筒" })).toBeVisible();
+});
