@@ -27,7 +27,11 @@ export function ScoreReference({heading}:{heading:RefObject<HTMLHeadingElement |
       })}</tbody></table>;
   }
   return <main className="fu-sheet points-sheet">
-    <div className="sheet-links"><a className="sheet-return" href="#calculator">‹ 計算に戻る</a><a href="#fu-reference">符計算早見表</a></div>
+    <nav className="sheet-links" aria-label="資料">
+      <a className="sheet-return" href="#calculator">‹ 計算に戻る</a>
+      <a href="#fu-reference">符計算早見表</a>
+      <a href="#yaku-reference">役一覧表</a>
+    </nav>
     <h1 ref={heading} tabIndex={-1}>得点早見表</h1>
     {method === "ツモ" ? <div className="recall"><b>{seat === "親" ? "親のツモは子3人が同額" : "子のツモは「子の分・親の分」の順"}</b>
       <p>{seat === "親" ? "「500オール」なら、子3人が500点ずつ渡します。" : "「500・1,000」なら、ほかの子2人が500点ずつ、親が1,000点を渡します。"}</p>

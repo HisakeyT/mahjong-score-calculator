@@ -3,7 +3,7 @@ import { ScoreResult } from "./ScoreResult";
 import { ConditionsEditor } from "./ConditionsEditor";
 import { MahjongTile } from "./MahjongTile";
 import { defaultConditions, isClosed, calculate, meldTiles, type Tiles, type Win } from "./score";
-import { example, initialHistory, insert, modes, required, rows, tileName, toggleRed, type History, type Mode } from "./tiles";
+import { samples, initialHistory, insert, modes, required, rows, tileName, toggleRed, type History, type Mode } from "./tiles";
 import "./tiles.css";
 
 function MeldTiles({ meld }: { meld: string }) {
@@ -68,8 +68,16 @@ export function TileEditor({ onExit }: { onExit: () => void }) {
         <MeldTiles meld={m}/>
         {m[0] !== "z" && /[05]/.test(m) && <button onClick={() => apply(toggleRed(hand,i))}>赤五切替</button>}
       </div>)}
+      <div className="choices">
+      <button onClick={restart}>新しい手牌</button>
       <button disabled={history.length < 2} onClick={() => {dispatch("undo"); setChi(null); setMessage(""); setMode("手牌"); setWin(null);}}>1操作戻す</button>
-      {hand.tiles.length + hand.melds.length === 0 && <button onClick={() => apply(example)}>白ポンの例</button>}
+      </div>
+      {hand.tiles.length + hand.melds.length === 0 && <div className="sample-hands">
+        <h3>サンプルで試す</h3>
+        <div className="sample-buttons">{samples.map(sample =>
+          <button key={sample.label} onClick={() => apply(sample.hand)}>{sample.label}</button>
+        )}</div>
+      </div>}
     </section>
     <div aria-label="入力方法" className="choices">{modes.map(m => <button key={m} aria-pressed={mode === m} onClick={() => {setMode(m); setChi(null); setMessage("");}}>{m}</button>)}</div>
     {mode === "チー" && <p>完成する順子の先頭牌を選択</p>}
@@ -92,6 +100,5 @@ export function TileEditor({ onExit }: { onExit: () => void }) {
     <div className="choices">{(["ロン","ツモ"] as const).map(w => <button className="primary" key={w}
       disabled={required(hand) !== 0} onClick={() => setWin(w)}>{w}（{w === "ロン" ? "相手の捨て牌" : "自分で引いた"}）</button>)}</div>
     {result && !result.ok && <p role="alert">{result.message}</p>}
-    <button onClick={restart}>新しい手牌</button>
   </main>;
 }

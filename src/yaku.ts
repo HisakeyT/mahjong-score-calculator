@@ -1,4 +1,4 @@
-const meanings: Record<string,string> = {
+const meanings = {
   立直:"門前でテンパイし、リーチを宣言しました。",
   ダブル立直:"鳴きが入る前の最初の打牌でリーチしました。",
   一発:"リーチ後、鳴きが入らず一巡以内にあがりました。",
@@ -32,8 +32,10 @@ const meanings: Record<string,string> = {
   ドラ:"ドラ表示牌の次にあたる牌の枚数を加算します。", 裏ドラ:"リーチであがったため、裏ドラの枚数を加算します。",
   赤ドラ:"手牌・副露にある赤五の枚数を加算します。",
 };
+export type ScoringYakuName = Exclude<keyof typeof meanings, "ドラ" | "裏ドラ" | "赤ドラ">;
+
 export function explainYaku(name: string) {
   if (name.startsWith("翻牌 ")) return name.slice(3) + "を3枚以上そろえました。ポンでも成立します。";
   if (name.startsWith("場風 ") || name.startsWith("自風 ")) return name.slice(0,2) + "の" + name.slice(3) + "を3枚以上そろえました。";
-  return meanings[name];
+  return meanings[name as keyof typeof meanings];
 }
