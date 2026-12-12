@@ -1,3 +1,4 @@
+import { loadPonExample } from "./helpers";
 import { expect, test } from "@playwright/test";
 import { mkdir } from "node:fs/promises";
 import { join } from "node:path";
@@ -19,7 +20,7 @@ test("早見表を直接開いて再読込し、面子の符と例外を読め�
 test("計算中に早見表を開き、手牌を保って戻れる", async ({ page }) => {
   await page.goto("./");
   await page.getByRole("button",{name:"手牌から計算",exact:true}).click();
-  await page.getByRole("button",{name:"白ポンの例"}).click();
+  await loadPonExample(page);
   await page.getByRole("link",{name:"符計算早見表"}).click();
   await page.goBack();
   await expect(page.getByText("あと0枚")).toBeVisible();

@@ -1,3 +1,4 @@
+import { loadPonExample } from "./helpers";
 import { expect, test } from "@playwright/test";
 import { mkdir } from "node:fs/promises";
 import { join } from "node:path";
@@ -5,7 +6,9 @@ import { join } from "node:path";
 test("役と符を確認して、手牌を維持したまま本場を訂正する", async ({page},info) => {
   await page.goto("./");
   const tap = (name:string) => page.getByRole("button",{name,exact:true}).click();
-  for (const name of ["手牌から計算","白ポンの例","ロン（相手の捨て牌）"]) await tap(name);
+  await tap("手牌から計算");
+  await loadPonExample(page);
+  await tap("ロン（相手の捨て牌）");
   await expect(page.getByText("捨てた人から 1,000点")).toBeVisible();
   await expect(page.getByText("白を3枚以上そろえました。ポンでも成立します。")).toBeVisible();
   await page.getByText("30符の内訳を見る").click();

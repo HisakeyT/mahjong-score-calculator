@@ -1,9 +1,10 @@
+import { loadPonExample } from "./helpers";
 import { expect, test } from "@playwright/test";
 
 test("早見表を往復しても、入力した手牌で点数を計算できる", async ({ page }) => {
   await page.goto("./");
   await page.getByRole("button", { name: "手牌から計算", exact: true }).click();
-  await page.getByRole("button", { name: "白ポンの例" }).click();
+  await loadPonExample(page);
   await page.getByRole("link", { name: "役一覧表" }).click();
   await expect(page).toHaveURL(/#yaku-reference$/);
   await expect(page.getByRole("heading", { level: 1 })).toBeFocused();

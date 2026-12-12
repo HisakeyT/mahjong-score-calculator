@@ -7,7 +7,17 @@ export const rows = ["m", "p", "s", "z"].map(s =>
 export const tileName = (t: string) => t[0] === "z" ? "東南西北白發中"[+t[1] - 1] :
   (t[1] === "0" ? "赤五" : "一二三四五六七八九"[+t[1] - 1]) + ({ m: "萬", p: "筒", s: "索" }[t[0]]);
 export const required = (h: Tiles) => 14 - h.melds.length * 3 - h.tiles.length;
-export const example: Tiles = { tiles: ["m2","m3","m4","p3","p4","p5","s6","s7","m5","m5","s8"], melds: ["z555+"], winner: 10 };
+export const samples: { label: string; description: string; hand: Tiles }[] = [
+  { label: "順子系・平和", description: "連続する3枚を4組。八索が和了牌です。", hand: {
+    tiles: ["m1","m2","m3","m4","m5","m6","p2","p3","p4","p9","p9","s6","s7","s8"], melds: [], winner: 13,
+  } },
+  { label: "刻子系・対々和", description: "同じ牌3枚を4組。二萬はポン、九筒が和了牌です。", hand: {
+    tiles: ["p4","p4","p4","s7","s7","s7","z5","z5","z5","p9","p9"], melds: ["m222+"], winner: 10,
+  } },
+  { label: "特殊形・七対子", description: "異なる対子を7組。北が和了牌です。", hand: {
+    tiles: ["m1","m1","m9","m9","p2","p2","p9","p9","s3","s3","s7","s7","z4","z4"], melds: [], winner: 13,
+  } },
+];
 export function insert(h: Tiles, tile: string, mode: Mode): Tiles | string {
   const [s, d] = tile;
   const n = Number(d) || 5;

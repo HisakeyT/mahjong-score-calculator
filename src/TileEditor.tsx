@@ -3,7 +3,7 @@ import { ScoreResult } from "./ScoreResult";
 import { ConditionsEditor } from "./ConditionsEditor";
 import { MahjongTile } from "./MahjongTile";
 import { defaultConditions, isClosed, calculate, meldTiles, type Tiles, type Win } from "./score";
-import { example, initialHistory, insert, modes, required, rows, tileName, toggleRed, type History, type Mode } from "./tiles";
+import { samples, initialHistory, insert, modes, required, rows, tileName, toggleRed, type History, type Mode } from "./tiles";
 import "./tiles.css";
 
 function MeldTiles({ meld }: { meld: string }) {
@@ -69,7 +69,13 @@ export function TileEditor({ onExit }: { onExit: () => void }) {
         {m[0] !== "z" && /[05]/.test(m) && <button onClick={() => apply(toggleRed(hand,i))}>赤五切替</button>}
       </div>)}
       <button disabled={history.length < 2} onClick={() => {dispatch("undo"); setChi(null); setMessage(""); setMode("手牌"); setWin(null);}}>1操作戻す</button>
-      {hand.tiles.length + hand.melds.length === 0 && <button onClick={() => apply(example)}>白ポンの例</button>}
+      {hand.tiles.length + hand.melds.length === 0 && <div className="sample-hands">
+        <h3>サンプルで試す</h3>
+        {samples.map(sample => <div key={sample.label}>
+          <button onClick={() => apply(sample.hand)}>{sample.label}</button>
+          <p>{sample.description}</p>
+        </div>)}
+      </div>}
     </section>
     <div aria-label="入力方法" className="choices">{modes.map(m => <button key={m} aria-pressed={mode === m} onClick={() => {setMode(m); setChi(null); setMessage("");}}>{m}</button>)}</div>
     {mode === "チー" && <p>完成する順子の先頭牌を選択</p>}

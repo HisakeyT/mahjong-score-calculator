@@ -36,3 +36,7 @@
 .yaku { display: grid; grid-template-columns: 1fr auto; padding-block: .5rem; border-top: 1px solid #dae2dc; }
 .yaku p { grid-column: 1/-1; margin: .3rem 0; }
 .fu-details { padding: .75rem 1rem; border: 1px solid #bdcec4; border-radius: .65rem; background: white; }
+
+.sample-hands h3 { margin: .8rem 0 .5rem; font-size: 1rem; }
+.sample-hands > div { margin-top: .5rem; }
+.sample-hands p { margin: .2rem 0 .6rem; font-size: .85rem; line-height: 1.5; }
