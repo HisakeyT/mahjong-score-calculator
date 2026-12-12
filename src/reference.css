@@ -82,3 +82,19 @@
 @media (max-width: 42rem) {
   .yaku-list { grid-template-columns: minmax(0, 1fr); }
 }
+
+.points-sheet .score-matrix { font-size: clamp(.78rem, 3.5vw, .95rem); }
+.points-sheet .score-matrix th, .points-sheet .score-matrix td { padding: .5rem .15rem; }
+.points-sheet .score-matrix th:first-child { width: 16%; padding-left: .3rem; }
+.score-payment { white-space: nowrap; }
+.score-matrix .score-payment { display: inline-flex; flex-direction: column; align-items: center; }
+.score-matrix .payment-separator { display: none; }
+.score-invalid { color: #697a71; }
+.points-sheet td.score-mangan { background: #e1ecdf; color: #205838; font-weight: 700; }
+.points-sheet > h2 { margin: 1.25rem 0 .5rem; }
+.points-sheet .score-limits { font-size: .8rem; }
+.points-sheet .score-limits th:first-child { width: 22%; padding-left: .4rem; }
+.score-limits .limit-payment { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; column-gap: .3rem; }
+.limit-payment > small { color: #456555; font-size: .7rem; }
+.score-learning h3 { font-size: 1rem; margin: 1rem 0 .4rem; }
+.score-learning p, .score-learning li { font-size: .9rem; }
