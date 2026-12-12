@@ -47,15 +47,15 @@ test("直接アクセス・再読み込みで役と牌の例を確認して絞�
     await expect(page.getByRole("heading", { level: 2 })).toHaveText([name === "役満" ? name : name + "役"]);
   }
   await expect(card(/^大四喜/).getByText("ダブル役満")).toHaveCount(2);
-  await expect(card(/^国士無双十三面/).getByText("和了前の形")).toBeVisible();
+  await expect(card(/^国士無双十三面/).getByText("和了形")).toBeVisible();
 
   await filter("2翻").click();
   const sanshoku = card(/^三色同順/);
   await expect(sanshoku.getByText("2翻", { exact: true })).toBeVisible();
   await expect(sanshoku.getByText("1翻", { exact: true })).toBeVisible();
   await expect(sanshoku.getByText("食い下がり")).toBeVisible();
-  await expect(sanshoku.getByText("手牌の一部")).toBeVisible();
-  await expect(sanshoku.getByRole("img")).toHaveCount(9);
+  await expect(sanshoku.getByText("和了形")).toBeVisible();
+  await expect(sanshoku.getByRole("img")).toHaveCount(14);
   await expect(sanshoku.getByRole("img", { name: "二萬" })).toBeVisible();
   await expect(sanshoku.getByRole("img", { name: "二筒" })).toBeVisible();
   await expect(sanshoku.getByRole("img", { name: "二索" })).toBeVisible();

@@ -30,10 +30,12 @@ it.each([
   ["純正九蓮宝燈", "m123456789"],
 ] as const)("%sの和了前の形は、すべての待ち牌でダブル役満になる", (name, waits) => {
   const hand = referenceYaku[name].example!;
-  expect(hand.kind).toBe("和了前の形");
+  expect(hand.kind).toBe("和了形");
   expect(referenceYaku[name].closed).toBe("ダブル役満");
   for (const winning of waits.split(" ").flatMap(meldTiles)) {
-    const tiles = [...hand.groups.split(" ").flatMap(meldTiles), winning];
+    const base = hand.groups.split(" ").flatMap(meldTiles);
+    base.splice(base.indexOf(name === "国士無双十三面" ? "z1" : "m5"), 1);
+    const tiles = [...base, winning];
     expect(calculate({ tiles, melds: [], winner: tiles.length - 1 }, "ロン")).toMatchObject({
       ok: true, yaku: expect.arrayContaining([{ name, fanshu: "**" }]),
     });
@@ -61,11 +63,11 @@ it.each([
 
 it("牌の図示は実際に使える牌と枚数で構成される", () => {
   for (const [name, { example }] of Object.entries(referenceYaku)) {
-    if (!example) continue;
-    const tiles = example.groups.split(" ").flatMap(meldTiles);
+    expect(example.kind, name).toBe("和了形");
+    const groups = example.groups.split(" ").map(meldTiles);
+    const tiles = groups.flat();
     expect(validStock(tiles), name).toBe(true);
-    if (example.kind === "和了形") expect(tiles, name).toHaveLength(14);
-    if (example.kind === "和了前の形") expect(tiles, name).toHaveLength(13);
-    if (example.kind === "手牌の一部") expect(tiles.length, name).toBeLessThan(14);
+    expect(tiles.length - groups.filter(group => group.length === 4 && new Set(group).size === 1).length, name).toBe(14);
+    expect(/[ぁ-ゖ]/.test(referenceYaku[name as keyof typeof referenceYaku].kana), name).toBe(false);
   }
 });
