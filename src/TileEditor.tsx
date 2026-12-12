@@ -68,7 +68,10 @@ export function TileEditor({ onExit }: { onExit: () => void }) {
         <MeldTiles meld={m}/>
         {m[0] !== "z" && /[05]/.test(m) && <button onClick={() => apply(toggleRed(hand,i))}>赤五切替</button>}
       </div>)}
+      <div className="choices">
+      <button onClick={restart}>新しい手牌</button>
       <button disabled={history.length < 2} onClick={() => {dispatch("undo"); setChi(null); setMessage(""); setMode("手牌"); setWin(null);}}>1操作戻す</button>
+      </div>
       {hand.tiles.length + hand.melds.length === 0 && <div className="sample-hands">
         <h3>サンプルで試す</h3>
         <div className="sample-buttons">{samples.map(sample =>
@@ -97,6 +100,5 @@ export function TileEditor({ onExit }: { onExit: () => void }) {
     <div className="choices">{(["ロン","ツモ"] as const).map(w => <button className="primary" key={w}
       disabled={required(hand) !== 0} onClick={() => setWin(w)}>{w}（{w === "ロン" ? "相手の捨て牌" : "自分で引いた"}）</button>)}</div>
     {result && !result.ok && <p role="alert">{result.message}</p>}
-    <button onClick={restart}>新しい手牌</button>
   </main>;
 }
