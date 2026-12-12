@@ -1,35 +1,42 @@
 import { expect, test } from "@playwright/test";
-import { mkdir } from "node:fs/promises";
-import { join } from "node:path";
-test("得点の基準列、親ツモ、満貫と符早見表の往復", async ({page}, info) => {
+
+test("符と翻を一覧し、親子・ロンツモを切り替えられる", async ({ page }, info) => {
   await page.goto("./#score-reference");
   await page.reload();
-  await expect(page.getByRole("row",{name:"4翻 7,700"})).toBeVisible();
-  const dir=join("docs/screenshots",info.project.name);
-  await mkdir(dir,{recursive:true});
-  const path=join(dir,"score-reference.png");
-  expect(await page.locator("html").evaluate(e=>e.scrollWidth<=e.clientWidth)).toBe(true);
-  await page.screenshot({path,fullPage:true});
-  await info.attach("得点早見表",{path,contentType:"image/png"});
-  await page.getByRole("button",{name:"親",exact:true}).click();
-  await page.getByRole("button",{name:"ツモ",exact:true}).click();
-  await expect(page.getByRole("row",{name:"4翻 3,900"})).toBeVisible();
-  await page.getByLabel("符数").selectOption("20");
-  await page.getByText("満貫以上の得点").click();
-  await expect(page.getByRole("row",{name:"満貫 · 5翻 4,000"})).toBeVisible();
-  await page.getByRole("link",{name:"符計算早見表"}).click();
-  await expect(page.getByText("中張牌の明刻は2符")).toBeVisible();
-});
-
-test("ツモの支払い人数と受取合計を照合する", async ({ page }, info) => {
-  await page.goto("./#score-reference");
+  const main = page.getByRole("table", { name: "子のロン（点）", exact: true });
+  await expect(page.getByLabel("符数", { exact: true })).toHaveCount(0);
+  await expect(main.getByRole("row")).toHaveCount(12);
+  await expect(main.getByRole("row", { name: "30符 1,000 2,000 3,900 7,700", exact: true })).toBeVisible();
+  await expect(main.getByRole("row", { name: /^25符/ }).getByRole("cell")).toHaveText(["―", "1,600", "3,200", "6,400"]);
+  await expect(main.getByRole("row", { name: "40符 1,300 2,600 5,200 満貫", exact: true })).toBeVisible();
+  await expect(main.getByRole("row", { name: "70符 2,300 4,500 満貫 満貫", exact: true })).toBeVisible();
+  const limits = page.getByRole("table", { name: "満貫以上の支払い額（点）" });
+  await expect(limits.getByRole("row", { name: /^満貫 5翻/ })).toContainText("8,000");
+  await expect(limits.getByRole("row", { name: /^役満/ })).toContainText("48,000");
+  const fixed = await limits.innerText();
+  const screenshot = async (name: string) => {
+    expect(await page.locator("html").evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+    const path = info.outputPath(name + ".png");
+    await page.screenshot({ path, fullPage: true });
+    await info.attach(name, { path, contentType: "image/png" });
+  };
+  await screenshot("score-ron");
   await page.getByRole("button", { name: "ツモ", exact: true }).click();
-  await expect(page.getByRole("columnheader", { name: "子2人各" })).toBeVisible();
-  await expect(page.getByRole("row", { name: "2翻 500 1,000 2,000", exact: true })).toBeVisible();
-  const dir = join("docs/screenshots", info.project.name);
-  await mkdir(dir, { recursive: true });
-  await page.screenshot({ path: join(dir, "tsumo-payments.png"), fullPage: true });
+  const tsumo = page.getByRole("table", { name: "子のツモ（点）", exact: true });
+  await expect(tsumo.getByRole("row", { name: /^30符/ }).getByRole("cell")).toHaveText(["300・500", "500・1,000", "1,000・2,000", "2,000・3,900"]);
+  await expect(tsumo.getByRole("row", { name: /^110符/ }).getByRole("cell").first()).toHaveText("―");
+  await screenshot("score-tsumo");
   await page.getByRole("button", { name: "親", exact: true }).click();
-  await expect(page.getByRole("columnheader", { name: "子3人各" })).toBeVisible();
-  await expect(page.getByRole("row", { name: "2翻 1,000 3,000", exact: true })).toBeVisible();
+  const parent = page.getByRole("table", { name: "親のツモ（点）", exact: true });
+  await expect(parent.getByRole("row", { name: "30符 500 1,000 2,000 3,900", exact: true })).toBeVisible();
+  await page.getByRole("button", { name: "ロン", exact: true }).click();
+  await expect(page.getByRole("table", { name: "親のロン（点）", exact: true }).getByRole("row", { name: "30符 1,500 2,900 5,800 11,600", exact: true })).toBeVisible();
+  expect(await limits.innerText()).toBe(fixed);
+  await page.getByText("点数の覚え方", { exact: true }).click();
+  await expect(page.getByRole("heading", { name: "ツモの共通点" })).toBeVisible();
+  await screenshot("score-learning");
+  await page.getByText("点数の覚え方", { exact: true }).click();
+  await expect(page.getByRole("heading", { name: "ツモの共通点" })).toBeHidden();
+  await page.getByRole("link", { name: "符計算早見表" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("符計算早見表");
 });

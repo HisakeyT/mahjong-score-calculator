@@ -2,30 +2,40 @@ import { useState, type RefObject } from "react";
 import { referencePayments, type Method, type Payer } from "./referenceScore";
 
 const fuValues = [20,25,30,40,50,60,70,80,90,100,110];
-const limits: [string,number][] = [
-  ["満貫 · 5翻",5], ["跳満 · 6〜7翻",6], ["倍満 · 8〜10翻",8],
-  ["三倍満 · 11〜12翻",11], ["数え役満 · 13翻以上",13],
+const hanValues = [1,2,3,4];
+const limits: [string,string,number][] = [
+  ["満貫","5翻",5], ["跳満","6〜7翻",6], ["倍満","8〜10翻",8],
+  ["三倍満","11〜12翻",11], ["役満","―",13],
 ];
+const number = (value: number) => value.toLocaleString("ja-JP");
+
+function Payments({ values }: { values: number[] | null }) {
+  if (!values) return <span className="score-invalid" aria-label="該当なし">―</span>;
+  return <span className="score-payment">{values.map((value, i) =>
+    <span key={i}>{i > 0 && <span className="payment-separator">・</span>}{number(value)}</span>
+  )}</span>;
+}
+
+function PointsTable({ seat, method, values = fuValues }: { seat: Payer; method: Method; values?: number[] }) {
+  const mangan = referencePayments(30,5,seat,method)!;
+  return <table className="score-matrix">
+    <caption>{seat}の{method}（点）</caption>
+    <thead><tr><th scope="col">符数</th>{hanValues.map(han => <th scope="col" key={han}>{han}翻</th>)}</tr></thead>
+    <tbody>{values.map(fu => <tr key={fu}><th scope="row">{fu}符</th>
+      {hanValues.map(han => {
+        const payments = referencePayments(fu,han,seat,method);
+        const isMangan = payments !== null && payments.every((value, index) => value === mangan[index]);
+        return <td key={han} className={isMangan ? "score-mangan" : undefined}>
+          {isMangan ? "満貫" : <Payments values={payments}/>}
+        </td>;
+      })}
+    </tr>)}</tbody>
+  </table>;
+}
 
 export function ScoreReference({heading}:{heading:RefObject<HTMLHeadingElement | null>}) {
   const [seat,setSeat] = useState<Payer>("子");
   const [method,setMethod] = useState<Method>("ロン");
-  const [fu,setFu] = useState(30);
-  const columns = method === "ロン" ? ["ロン点"] : seat === "親" ? ["子3人各","受取合計"] : ["子2人各","親1人","受取合計"];
-  function table(caption:string, entries:[string,number][], rowFu = fu) {
-    return <table><caption>{caption}</caption><thead><tr><th scope="col">翻数</th>
-      {columns.map(c=><th scope="col" key={c}>{c}</th>)}</tr></thead>
-      <tbody>{entries.map(([label,han])=>{
-        const payments = referencePayments(rowFu,han,seat,method);
-        let values = payments;
-        if (payments && method === "ツモ") {
-          const total = seat === "親" ? payments[0] * 3 : payments[0] * 2 + payments[1];
-          values = [...payments, total];
-        }
-        return <tr key={label}><th scope="row">{label}</th>{columns.map((c,i)=>
-          <td key={c}>{values ? values[i].toLocaleString("ja-JP") : <span aria-label="該当なし">―</span>}</td>)}</tr>;
-      })}</tbody></table>;
-  }
   return <main className="fu-sheet points-sheet">
     <nav className="sheet-links" aria-label="資料">
       <a className="sheet-return" href="#calculator">‹ 計算に戻る</a>
@@ -33,21 +43,50 @@ export function ScoreReference({heading}:{heading:RefObject<HTMLHeadingElement |
       <a href="#yaku-reference">役一覧表</a>
     </nav>
     <h1 ref={heading} tabIndex={-1}>得点早見表</h1>
-    {method === "ツモ" ? <div className="recall"><b>{seat === "親" ? "親のツモは子3人が同額" : "子のツモは「子の分・親の分」の順"}</b>
-      <p>{seat === "親" ? "「500オール」なら、子3人が500点ずつ渡します。" : "「500・1,000」なら、ほかの子2人が500点ずつ、親が1,000点を渡します。"}</p>
-    </div> : <div className="recall"><b>まずは子の30符ロン</b><p>1〜4翻の順に</p><strong>1,000 → 2,000 → 3,900 → 7,700</strong></div>}
-    <div className="score-controls"><div role="group" aria-label="和了者">{(["子","親"] as const).map(v=>
-      <button key={v} aria-pressed={seat===v} onClick={()=>setSeat(v)}>{v}</button>)}</div>
-      <div role="group" aria-label="和了方法">{(["ロン","ツモ"] as const).map(v=>
-        <button key={v} aria-pressed={method===v} onClick={()=>setMethod(v)}>{v}</button>)}</div>
-      <select aria-label="符数" value={fu} onChange={e=>setFu(Number(e.target.value))}>{fuValues.map(v=><option key={v} value={v}>{v}符</option>)}</select></div>
-    {table(seat+"の"+method+" · "+fu+"符（点）",[1,2,3,4].map(h=>[h+"翻",h]))}
-    <p className="wait-note">0本場・供託なし。切り上げ満貫なし。{method === "ツモ" && "1本場につき、3人がそれぞれ100点追加します。"}</p>
-    <p className="pattern"><b>符が2倍なら、1翻分と同じ。</b><br/>30符2翻 ＝ 60符1翻</p>
-    <details><summary>満貫以上の得点</summary>
-      <p>3翻は70符以上、4翻は40符以上で満貫。5翻からは符を使いません。</p>
-      {table(seat+"の"+method+"（点）",limits,30)}
-      <p className="wait-note">満貫を基準に、跳満は1.5倍、倍満は2倍、三倍満は3倍、役満は4倍。通常の役満は数え役満と同額。ダブル役満はその2倍。</p>
+    <div className="score-controls">
+      <div role="group" aria-label="和了者">{(["子","親"] as const).map(value =>
+        <button key={value} aria-pressed={seat === value} onClick={() => setSeat(value)}>{value}</button>)}</div>
+      <div role="group" aria-label="和了方法">{(["ロン","ツモ"] as const).map(value =>
+        <button key={value} aria-pressed={method === value} onClick={() => setMethod(value)}>{value}</button>)}</div>
+    </div>
+    {method === "ツモ" && <p className="wait-note">{seat === "子"
+      ? "上段は子2人それぞれ、下段は親1人の支払い額。"
+      : "各子3人それぞれの支払い額（オール）。"}</p>}
+    <PointsTable seat={seat} method={method}/>
+    <p className="wait-note">― は成立しない組み合わせ。0本場・供託なし、切り上げ満貫なし。{method === "ツモ" && "1本場につき各家100点を追加。"}</p>
+
+    <h2>満貫以上の早見表</h2>
+    <table className="score-limits">
+      <caption>満貫以上の支払い額（点）</caption>
+      <thead><tr><th scope="col">名称<small>翻数</small></th>
+        <th scope="col">子<small>ロン／ツモ</small></th><th scope="col">親<small>ロン／ツモ</small></th>
+      </tr></thead>
+      <tbody>{limits.map(([name,han,value]) => <tr key={name}>
+        <th scope="row">{name}<small>{han}</small></th>
+        {(["子","親"] as const).map(payer => <td key={payer}>
+          <span className="limit-payment"><small>ロン</small><Payments values={referencePayments(30,value,payer,"ロン")}/></span>
+          <span className="limit-payment"><small>ツモ</small><Payments values={referencePayments(30,value,payer,"ツモ")}/></span>
+        </td>)}
+      </tr>)}</tbody>
+    </table>
+    <p className="wait-note">子ツモは子・親の順。親ツモは各子の支払い額。3翻70符以上・4翻40符以上も満貫。</p>
+    <p className="wait-note">13翻以上は数え役満。ダブル役満は役満の2倍、複数役満は役満の倍数で精算します。</p>
+
+    <details className="score-learning">
+      <summary>点数の覚え方</summary>
+      <h3>基本は子のロン・1翻</h3>
+      <table><caption>30〜50符は10符ごとに300点増える</caption>
+        <thead><tr>{[30,40,50].map(fu => <th scope="col" key={fu}>{fu}符</th>)}</tr></thead>
+        <tbody><tr>{[30,40,50].map(fu => <td key={fu}>{number(referencePayments(fu,1,"子","ロン")![0])}</td>)}</tr></tbody>
+      </table>
+      <h3>1翻増えると約2倍</h3>
+      <PointsTable seat="子" method="ロン" values={[30,40,50]}/>
+      <p>端数の切り上げと満貫の上限があるため、正確に2倍にならない場合があります。</p>
+      <h3>符が2倍なら1翻増えた場合と同じ</h3>
+      <ul><li>60符1翻 ＝ 30符2翻</li><li>80符1翻 ＝ 40符2翻</li><li>100符1翻 ＝ 50符2翻</li></ul>
+      <p>この関係で、覚える点数を減らせます。</p>
+      <h3>ツモの共通点</h3>
+      <p>同じ符・翻なら、子のツモで親が支払う額と、親のツモで各子が支払う額は同じです。</p>
     </details>
   </main>;
 }
