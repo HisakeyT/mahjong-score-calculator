@@ -6,7 +6,7 @@ test("公開パスを直接開き、再読み込みして牌・採点を確認�
   page.on("pageerror", error => errors.push(error.message));
   const first = await page.goto("./");
   expect(first?.ok()).toBe(true);
-  await expect(page.getByRole("heading", {name:"麻雀の点数計算"})).toBeVisible();
+  await expect(page.getByRole("heading", {name:"麻雀の点数計算", level: 1})).toBeVisible();
   expect((await page.reload())?.ok()).toBe(true);
   const tap = (name:string) => page.getByRole("button",{name,exact:true}).click();
   await tap("手牌から計算");
