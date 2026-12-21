@@ -1,5 +1,6 @@
 import { TileEditor } from "./TileEditor";
-import { useState } from "react";
+import { Home } from "./Home";
+import { useEffect, useState } from "react";
 import { initialHand, scoreFu, type GroupKind, type Hand, type TileClass, type Wind } from "./fu";
 
 const questions = ["和了方法は？", "副露・暗槓は？", "暗刻は？", "雀頭は？", "待ち形は？"];
@@ -13,13 +14,24 @@ const help = [
   "両面（りゃんめん）は六七に五・八、嵌張（かんちゃん）は二四に三、辺張（ぺんちゃん）は一二に三。単騎は雀頭、双碰は刻子が完成する待ちです。",
 ];
 
-export function App() {
+export function App({ route = "" }: { route?: string }) {
   const [editing, setEditing] = useState(false);
   const [step, setStep] = useState(-1);
   const [hand, setHand] = useState<Hand>(initialHand);
   const [pending, setPending] = useState<GroupKind | null>(null);
   const [windPair, setWindPair] = useState(false);
   const [doubleWait, setDoubleWait] = useState(false);
+  useEffect(() => {
+    if (route === "#hand") { setEditing(true); setStep(-1); }
+    if (route === "#fu") { setEditing(false); setStep(0); }
+    if (route === "#home") { setEditing(false); setStep(-1); }
+  }, [route]);
+  function navigate(mode: "hand" | "fu" | "home") {
+    location.hash = mode;
+    setEditing(mode === "hand");
+    if (mode === "fu") restart();
+    if (mode === "home") move(-1);
+  }
   function update(patch: Partial<Hand>) { setHand(h => ({ ...h, ...patch })); }
   function move(next: number) {
     setPending(null);
@@ -42,11 +54,11 @@ export function App() {
   }
   const summaries = [hand.win, groupList(1), groupList(2), hand.pair, hand.wait];
   const result = step === 5 ? scoreFu(hand) : null;
-  if (editing) return <TileEditor onExit={() => setEditing(false)} />;
+  if (editing) return <><a className="mobile-fu-link" href="#fu-reference">符計算早見表</a><TileEditor onExit={() => navigate("home")} /></>;
+  if (step < 0) return <Home onHand={() => navigate("hand")} onFu={() => navigate("fu")} />;
   return <main>
     <h1>麻雀の点数計算</h1>
-    {step < 0 ? <div className="choices"><button className="primary" onClick={() => setEditing(true)}>手牌から計算</button><button onClick={restart}>符だけ確認</button></div> : <>
-      <button onClick={() => move(-1)}>‹ モード選択</button><h2>符だけ確認</h2>
+      <button onClick={() => navigate("home")}>‹ モード選択</button><h2>符だけ確認</h2>
       {questions.map((question, index) => {
         if (index > step || (hand.win === "七対子" && index > 0)) return null;
         if (index < step) return <button className="summary" key={question} onClick={() => move(index)}>
@@ -97,6 +109,5 @@ export function App() {
         {result.raw !== result.total && <p>{result.raw}符を切り上げて{result.total}符</p>}
         <button onClick={restart}>新しく計算する</button>
       </section>}
-    </>}
   </main>;
 }

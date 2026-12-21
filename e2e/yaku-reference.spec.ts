@@ -5,7 +5,7 @@ test("早見表を往復しても、入力した手牌で点数を計算でき�
   await page.goto("./");
   await page.getByRole("button", { name: "手牌から計算", exact: true }).click();
   await loadPonExample(page);
-  await page.getByRole("link", { name: "役一覧表" }).click();
+  await page.getByRole("link", { name: /^役一覧(表)?$/ }).click();
   await expect(page).toHaveURL(/#yaku-reference$/);
   await expect(page.getByRole("heading", { level: 1 })).toBeFocused();
 
@@ -16,7 +16,7 @@ test("早見表を往復しても、入力した手牌で点数を計算でき�
   }
 
   await page.getByRole("link", { name: "計算に戻る" }).click();
-  await expect(page.getByRole("link", { name: "役一覧表" })).toBeFocused();
+  await expect(page.getByRole("link", { name: /^役一覧(表)?$/ })).toBeFocused();
   await page.getByRole("button", { name: "ロン（相手の捨て牌）" }).click();
   await expect(page.getByRole("status")).toContainText("1,000点");
 });
