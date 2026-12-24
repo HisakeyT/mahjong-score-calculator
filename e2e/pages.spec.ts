@@ -28,3 +28,42 @@ test("公開パスから役一覧表を直接開いて牌の図を表示でき�
   const sanshoku = page.getByRole("listitem").filter({ has: page.getByRole("heading", { name: /^三色同順/ }) });
   await expect(sanshoku.getByRole("img", { name: "二筒" })).toBeVisible();
 });
+
+test("JavaScriptなしで共有メタデータとアイコン画像を取得できる", async ({ request }) => {
+  const response = await request.get("./");
+  expect(response.ok()).toBe(true);
+  const html = await response.text();
+  const publicUrl = "https://hisakeyt.github.io/mahjong-score-calculator/";
+  for (const tag of [
+    '<meta property="og:title" content="麻雀の点数計算"',
+    '<meta property="og:url" content="' + publicUrl + '"',
+    '<meta property="og:image" content="' + publicUrl + 'ogp.png"',
+    '<meta property="og:image:width" content="1200"',
+    '<meta property="og:image:height" content="630"',
+    '<meta name="twitter:card" content="summary_large_image"',
+    '<meta name="twitter:image" content="' + publicUrl + 'ogp.png"',
+  ]) {
+    expect(html).toContain(tag);
+  }
+
+  for (const [file, type] of [
+    ["favicon.ico", /image\/(?:x-icon|vnd\.microsoft\.icon|ico)/],
+    ["favicon.svg", /image\/svg\+xml/],
+    ["apple-touch-icon.png", /image\/png/],
+    ["ogp.png", /image\/png/],
+  ] as const) {
+    if (file !== "ogp.png") {
+      expect(html).toContain('href="/mahjong-score-calculator/' + file + '"');
+    }
+    const image = await request.get("./" + file);
+    expect(image.ok()).toBe(true);
+    expect(image.headers()["content-type"]).toMatch(type);
+    if (file.endsWith(".png")) {
+      const bytes = await image.body();
+      expect(bytes.subarray(0, 8)).toEqual(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]));
+      const [width, height] = file === "ogp.png" ? [1200, 630] : [180, 180];
+      expect(bytes.readUInt32BE(16)).toBe(width);
+      expect(bytes.readUInt32BE(20)).toBe(height);
+    }
+  }
+});
