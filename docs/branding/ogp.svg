@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="630" viewBox="0 0 1200 630">
+  <title>麻雀の点数計算を、もっと簡単に。</title>
+  <desc>ホーム画面と同じ配色と一萬・二萬・三萬・五筒・一索の牌。アガった手牌を選ぶだけ。点数・役・符の内訳を、わかりやすく確認できます。</desc>
+  <!-- Tile geometry and colors follow src/MahjongTile.tsx. -->
+  <defs>
+    <g id="tile">
+      <rect x="1" y="5" width="46" height="58" rx="6" fill="#9ab49e" stroke="#657b69"/>
+      <rect x="1" y="1" width="46" height="57" rx="6" fill="#fffdf5" stroke="#657b69"/>
+    </g>
+    <g id="pin">
+      <circle r="6.6" fill="currentColor"/>
+      <circle r="4.488" fill="none" stroke="#fffdf5" stroke-width="1.2"/>
+      <circle r="2.244" fill="#fffdf5"/>
+    </g>
+    <g id="bird">
+      <path fill="#18634b" d="M25 35C14 35 8 29 7 19c5 5 9 6 14 6C15 21 14 15 15 9c5 7 10 11 16 13 1-5 4-9 8-9 3 0 5 2 5 5l-5 3c-1 10-6 16-14 18L12 49l3-12z"/>
+      <path fill="none" stroke="#fffdf5" stroke-width="1.7" stroke-linecap="round" d="M15 29c5 3 11 3 15-1"/>
+      <circle cx="40" cy="17" r="1.1" fill="#fffdf5"/>
+      <path fill="none" stroke="#b32134" stroke-width="2.5" stroke-linecap="round" d="m39 13 2-4m-13 30 1 6 6 2m-26 3h28"/>
+    </g>
+  </defs>
+
+  <rect width="1200" height="630" fill="#faf9f5"/>
+  <!-- Match the hero's tile order, typography, and cream/green palette. -->
+  <g transform="translate(310 72)" font-family="Noto Sans CJK JP, sans-serif" font-weight="700" text-anchor="middle">
+    <g transform="scale(2.1)">
+      <use xlink:href="#tile"/>
+      <text x="24" y="26" font-size="23" fill="#172b2d">一</text>
+      <text x="24" y="50" font-size="25" fill="#b32134">萬</text>
+    </g>
+    <g transform="translate(120 0) scale(2.1)">
+      <use xlink:href="#tile"/>
+      <text x="24" y="26" font-size="23" fill="#172b2d">二</text>
+      <text x="24" y="50" font-size="25" fill="#b32134">萬</text>
+    </g>
+    <g transform="translate(240 0) scale(2.1)">
+      <use xlink:href="#tile"/>
+      <text x="24" y="26" font-size="23" fill="#172b2d">三</text>
+      <text x="24" y="50" font-size="25" fill="#b32134">萬</text>
+    </g>
+    <g transform="translate(360 0) scale(2.1)">
+      <use xlink:href="#tile"/>
+      <g color="#234e78">
+        <use xlink:href="#pin" x="13" y="15"/>
+        <use xlink:href="#pin" x="35" y="15"/>
+        <use xlink:href="#pin" x="13" y="45"/>
+        <use xlink:href="#pin" x="35" y="45"/>
+      </g>
+      <use xlink:href="#pin" x="24" y="30" color="#b32134"/>
+    </g>
+    <g transform="translate(480 0) scale(2.1)">
+      <use xlink:href="#tile"/>
+      <use xlink:href="#bird"/>
+    </g>
+  </g>
+  <g font-family="Noto Sans CJK JP, sans-serif" text-anchor="middle">
+    <g fill="#19392f" font-size="66" font-weight="700">
+      <text x="600" y="308">麻雀の点数計算を、</text>
+      <text x="600" y="394">もっと簡単に。</text>
+    </g>
+    <g fill="#456555" font-size="30">
+      <text x="600" y="484">アガった手牌を選ぶだけ。</text>
+      <text x="600" y="532">点数・役・符の内訳を、わかりやすく確認できます。</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>麻雀の点数計算</title>
+  <rect width="64" height="64" rx="12" fill="#18593e"/>
+  <g transform="translate(11 4) scale(.875)">
+    <rect x="1" y="5" width="46" height="58" rx="6" fill="#9ab49e" stroke="#657b69"/>
+    <rect x="1" y="1" width="46" height="57" rx="6" fill="#fffdf5" stroke="#657b69"/>
+    <g fill="#234e78">
+      <circle cx="13" cy="15" r="6.6"/>
+      <circle cx="35" cy="15" r="6.6"/>
+      <circle cx="13" cy="45" r="6.6"/>
+      <circle cx="35" cy="45" r="6.6"/>
+    </g>
+    <circle cx="24" cy="30" r="6.6" fill="#b32134"/>
+    <g fill="none" stroke="#fffdf5" stroke-width="1.2">
+      <circle cx="13" cy="15" r="4.488"/>
+      <circle cx="35" cy="15" r="4.488"/>
+      <circle cx="24" cy="30" r="4.488"/>
+      <circle cx="13" cy="45" r="4.488"/>
+      <circle cx="35" cy="45" r="4.488"/>
+    </g>
+    <g fill="#fffdf5">
+      <circle cx="13" cy="15" r="2.244"/>
+      <circle cx="35" cy="15" r="2.244"/>
+      <circle cx="24" cy="30" r="2.244"/>
+      <circle cx="13" cy="45" r="2.244"/>
+      <circle cx="35" cy="45" r="2.244"/>
+    </g>
+  </g>
+</svg>
