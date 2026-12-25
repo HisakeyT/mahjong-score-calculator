@@ -48,3 +48,20 @@ export function toggleRed(h: Tiles, index: number): Tiles | string {
 }
 export type History = Tiles[];
 export const initialHistory: History = [emptyTiles];
+
+export function replaceTile(h: Tiles, index: number, tile: string): Tiles | string {
+  if (!h.tiles[index]) return "変更する牌を選択してください。";
+  const tiles = h.tiles.map((t,i) => i === index ? tile : t);
+  return validStock([...tiles, ...h.melds.flatMap(meldTiles)]) ? {...h, tiles} : "同じ牌は4枚まで、赤五は各色1枚です。";
+}
+export function removeTile(h: Tiles, index: number): Tiles {
+  if (!h.tiles[index]) return h;
+  const tiles = h.tiles.filter((_,i) => i !== index);
+  return {...h, tiles, winner: h.winner === index ? tiles.length - 1 : h.winner > index ? h.winner - 1 : h.winner};
+}
+export function sortHand(h: Tiles): Tiles {
+  const entries = h.tiles.map((tile,index) => ({tile,index}));
+  const rank = (t: string) => "mpsz".indexOf(t[0]) * 10 + (Number(t[1]) || 5);
+  entries.sort((a,b) => rank(a.tile) - rank(b.tile));
+  return {...h, tiles: entries.map(e => e.tile), winner: entries.findIndex(e => e.index === h.winner)};
+}
