@@ -3,7 +3,7 @@ import { ScoreResult } from "./ScoreResult";
 import { ConditionsEditor } from "./ConditionsEditor";
 import { MahjongTile } from "./MahjongTile";
 import { defaultConditions, isClosed, calculate, meldTiles, type Tiles, type Win } from "./score";
-import { samples, initialHistory, insert, modes, required, rows, tileName, toggleRed, type History, type Mode } from "./tiles";
+import { samples, initialHistory, insert, modes, required, rows, tileName, toggleRed, replaceTile, removeTile, sortHand, type History, type Mode } from "./tiles";
 import "./tiles.css";
 
 function MeldTiles({ meld }: { meld: string }) {
@@ -37,6 +37,8 @@ function historyReducer(history: History, action: Tiles | "undo" | "reset") {
 export function TileEditor({ onExit }: { onExit: () => void }) {
   const [history, dispatch] = useReducer(historyReducer, initialHistory);
   const hand = history[history.length - 1];
+  const [editing, setEditing] = useState(false);
+  const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const [mode, setMode] = useState<Mode>("手牌");
   const [chi, setChi] = useState<Tiles | null>(null);
   const [message, setMessage] = useState("");
@@ -45,10 +47,10 @@ export function TileEditor({ onExit }: { onExit: () => void }) {
   function apply(next: Tiles | string) {
     if (typeof next === "string") { setMessage(next); return; }
     if (!isClosed(next.melds) && conditions.riichi) setConditions({ ...conditions, riichi: 0, ippatsu: false, ura: [] });
-    dispatch(next); setChi(null); setMode("手牌"); setMessage(""); setWin(null);
+    dispatch(next); setSelectedIndex(null); setChi(null); setMode("手牌"); setMessage(""); setWin(null);
   }
   function restart() {
-    dispatch("reset"); setChi(null); setWin(null); setMessage(""); setMode("手牌");
+    dispatch("reset"); setSelectedIndex(null); setEditing(false); setChi(null); setWin(null); setMessage(""); setMode("手牌");
     setConditions({ ...defaultConditions, round: conditions.round, seat: conditions.seat, honba: conditions.honba, sticks: conditions.sticks });
   }
   const result = win && calculate(hand, win, conditions);
@@ -58,19 +60,22 @@ export function TileEditor({ onExit }: { onExit: () => void }) {
     <button onClick={onExit}>‹ モード選択</button><h1>手牌から計算</h1>
     <ConditionsEditor value={conditions} closed={isClosed(hand.melds)} change={c => { setConditions(c); setWin(null); }}/>
     <section><h2>手牌 <small>あと{required(hand)}枚</small></h2>
-      <p>あがった牌を最後に入力。選び直すときは手牌をタップ。</p>
-      <div className="rack">{hand.tiles.map((t,i) => <button key={i} className="tile-button" aria-pressed={hand.winner === i}
-        aria-label={tileName(t) + "を和了牌に指定"} onClick={() => apply({ ...hand, winner: i })}>
-        <MahjongTile tile={t} selected={hand.winner === i} decorative/>
+      <p>{editing ? "変更する牌をタップし、牌一覧から入れ替える牌を選択してください。" : "あがった牌を最後に入力。選び直すときは手牌をタップ。"}</p>
+      <div className="choices"><button aria-pressed={editing} onClick={() => {setEditing(!editing); setSelectedIndex(null); setMode("手牌"); setChi(null);}}>手牌編集・打牌</button><button onClick={() => apply(sortHand(hand))}>理牌</button></div>
+      <div className="rack">{hand.tiles.map((t,i) => <button key={i} className="tile-button" aria-pressed={editing ? selectedIndex === i : hand.winner === i}
+        aria-label={tileName(t) + (editing ? "を編集" : "を和了牌に指定")} onClick={() => editing ? setSelectedIndex(selectedIndex === i ? null : i) : apply({ ...hand, winner: i })}>
+        <MahjongTile tile={t} selected={editing ? selectedIndex === i : hand.winner === i} decorative/>
       </button>)}</div>
-      {winningTile && <p className="winning-tile">和了牌 <MahjongTile tile={winningTile} size="small"/></p>}
+      {editing && selectedIndex !== null && <div className="choices"><button onClick={() => apply(removeTile(hand, selectedIndex))}>{required(hand) === 0 ? "選択牌を打牌" : "選択牌を削除"}</button><button onClick={() => setSelectedIndex(null)}>選択解除</button></div>}
+      {winningTile && <p className="winning-tile">{required(hand) === 0 ? "ツモ・和了牌候補" : "最後に入力した牌"} <MahjongTile tile={winningTile} size="small"/></p>}
       {hand.melds.map((m,i) => <div key={i} className="meld">
         <MeldTiles meld={m}/>
+        <button onClick={() => apply({...hand, melds: hand.melds.filter((_, j) => j !== i)})}>副露を削除</button>
         {m[0] !== "z" && /[05]/.test(m) && <button onClick={() => apply(toggleRed(hand,i))}>赤五切替</button>}
       </div>)}
       <div className="choices">
       <button onClick={restart}>新しい手牌</button>
-      <button disabled={history.length < 2} onClick={() => {dispatch("undo"); setChi(null); setMessage(""); setMode("手牌"); setWin(null);}}>1操作戻す</button>
+      <button disabled={history.length < 2} onClick={() => {dispatch("undo"); setSelectedIndex(null); setChi(null); setMessage(""); setMode("手牌"); setWin(null);}}>1操作戻す</button>
       </div>
       {hand.tiles.length + hand.melds.length === 0 && <div className="sample-hands">
         <h3>サンプルで試す</h3>
@@ -79,10 +84,10 @@ export function TileEditor({ onExit }: { onExit: () => void }) {
         )}</div>
       </div>}
     </section>
-    <div aria-label="入力方法" className="choices">{modes.map(m => <button key={m} aria-pressed={mode === m} onClick={() => {setMode(m); setChi(null); setMessage("");}}>{m}</button>)}</div>
+    <div aria-label="入力方法" className="choices">{modes.map(m => <button key={m} aria-pressed={mode === m} onClick={() => {setMode(m); setSelectedIndex(null); setChi(null); setMessage("");}}>{m}</button>)}</div>
     {mode === "チー" && <p>完成する順子の先頭牌を選択</p>}
     <div className="pad" role="group" aria-label="牌選択">{[...rows, ["m0","p0","s0"]].map((row,i) => <div key={i}>{row.map(t => {
-      const next = insert(hand,t,mode);
+      const next = editing && selectedIndex !== null && mode === "手牌" ? replaceTile(hand, selectedIndex, t) : insert(hand,t,mode);
       const disabled = typeof next === "string";
       const selected = Boolean(chi?.melds.at(-1)?.startsWith(t));
       return <button key={t} className="tile-button" aria-label={tileName(t)}
